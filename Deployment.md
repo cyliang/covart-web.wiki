@@ -1,0 +1,127 @@
+Deployment
+==========
+
+## Create Database
+Create an empty database in any popular DBMS. For example:
+- Host: localhost
+- Database: covart
+- Account: covart
+- Password: yourpassword
+
+## Local Settings
+Write the following local settings in `covart/local_settings.py` (create this file by yourself).
+
+### Secret Key
+Get a secret key from [here](http://www.miniwebtool.com/django-secret-key-generator/).
+
+```python
+SECRET_KEY = 'your secret key'
+```
+
+### Turn Debug off
+```python
+DEBUG = False
+```
+
+### Allowed Hosts
+Allowed hosts must be set.
+
+```python
+ALLOWED_HOSTS = ['your host']
+```
+
+### Database
+Please refer to [here](https://docs.djangoproject.com/en/1.10/ref/settings/#std:setting-DATABASES) for the detail.
+
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'covart',
+        'USER': 'covart',
+        'PASSWORD': 'yourpassword',
+        'HOST': '127.0.0.1',
+        'OPTIONS': {
+            'sql_mode': 'STRICT_TRANS_TABLES',
+        },
+    }
+}
+```
+
+### Static and Media Files Path
+The path and URL for static and media files have to be identical to the one to be set in the web server configuration.
+- STATIC_ROOT: The directory path to store collected static files.
+- STATIC_URL: The URL to access static files.
+- MEDIA_ROOT: The directory path to store media files.
+- MEDIA_URL: The URL to access media files.
+
+```python
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+```
+
+## Create Virtual Environment and Install Dependent Packages
+```bash
+$ virtualenv venv
+$ source venv/bin/activate
+$ pip install -r requirements.txt
+```
+
+You also have to install the package required by the database backend you use. For example:
+```bash
+$ pip install mysqlclient
+```
+
+## Migrate Database
+```bash
+$ python manage.py migrate
+```
+
+## Create Super User
+```bash
+$ python manage.py createsuperuser
+```
+
+## Collect Static Files and Create Media Directory
+```bash
+$ python manage.py collectstatic
+```
+
+Create the media directory and make that directory public. For example,
+```bash
+$ mkdir media
+$ chmod a+rw media
+```
+
+## Configure Web Server
+We use Apache2 for example here. The following shows how to configure the WSGI module in the Apache configuration file.
+```apache
+WSGIScriptAlias / /path/to/covart-web/covart/wsgi.py
+WSGIPythonHome /path/to/covart-web/venv
+WSGIPythonPath /path/to/covart-web
+
+<Directory /path/to/covart-web/covart>
+<Files wsgi.py>
+    Require all granted
+</Files>
+</Directory>
+
+Alias /media/ /path/to/covart-web/media/
+Alias /static/ /path/to/covart-web/static/
+Alias /robots.txt /path/to/covart-web/static/robots.txt
+Alias /favicon.ico /path/to/covart-web/static/favicon.ico
+
+<Directory /path/to/covart-web/static>
+    Require all granted
+</Directory>
+
+<Directory /path/to/covart-web/media>
+    Require all granted
+</Directory>
+```
