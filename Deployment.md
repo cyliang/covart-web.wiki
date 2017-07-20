@@ -7,6 +7,7 @@ Create an empty database in any popular DBMS. For example:
 - Database: covart
 - Account: covart
 - Password: yourpassword
+- Charset: utf8mb4_unicode_ci
 
 ## Local Settings
 Write the following local settings in `covart/local_settings.py` (create this file by yourself).
@@ -43,6 +44,7 @@ DATABASES = {
         'HOST': '127.0.0.1',
         'OPTIONS': {
             'sql_mode': 'STRICT_TRANS_TABLES',
+            'charset': 'utf8mb4',
         },
     }
 }
