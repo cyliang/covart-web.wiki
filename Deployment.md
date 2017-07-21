@@ -1,5 +1,6 @@
 Deployment
 ==========
+This page describes how to deploy this website. Tasks mentioned in this page is required to be perform once. After the deployment, you shall [initialize data](Data-Initialization) for the website.
 
 ## Create Database
 Create an empty database in any popular DBMS. For example:
@@ -153,3 +154,6 @@ killasgroup = true
 ```bash
 $ sudo supervisorctl update
 ```
+
+## Initialize the Data
+Please refer to [this page](Data-Initialization).
