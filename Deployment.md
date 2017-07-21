@@ -127,3 +127,29 @@ Alias /favicon.ico /path/to/covart-web/static/favicon.ico
     Require all granted
 </Directory>
 ```
+
+## Start Django-Q Cluster
+The command to start Django-Q cluster is `python manage.py qcluster`. The following is an example to use **supervisord** to start the cluster as a daemon process on Ubuntu. For usage of other process managers, please refer to [here](https://django-q.readthedocs.io/en/latest/cluster.html).
+
+### Install supervisord
+Skip this step if your system already has **supervisord**.
+
+```bash
+$ sudo apt-get install supervisor
+```
+
+### Configure supervisor for the Cluster
+Create `/etc/supervisor/conf.d/any_name_you_like.conf` with privilege:
+
+```conf
+[program:any-name-you-like]
+command = /path/to/covart-web/venv/bin/python manage.py qcluster
+directory = /path/to/covart-web
+stopasgroup = true
+killasgroup = true
+```
+
+### Update supervisor to Start the Cluster
+```bash
+$ sudo supervisorctl update
+```
