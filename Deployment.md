@@ -51,6 +51,16 @@ DATABASES = {
 }
 ```
 
+### Email Backend (SMTP Server)
+Set this to have the functionality to send email. Please refer to [here](https://docs.djangoproject.com/en/1.10/ref/settings/#email-backend). Also, if you are using Gmail's SMTP server, you have to turn on access for less secure apps (Google Account settings, find Security -> Account permissions -> Access for less secure apps).
+
+```python
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'your gmail account'
+EMAIL_HOST_PASSWORD = 'your gmail password'
+EMAIL_USE_TLS = True
+```
+
 ### Static and Media Files Path
 The path and URL for static and media files have to be identical to the one to be set in the web server configuration.
 - STATIC_ROOT: The directory path to store collected static files.
