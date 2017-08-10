@@ -79,6 +79,13 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 ```
 
+### Google Analytics ID
+Set this to understand this website with [Google Analytics](https://analytics.google.com/analytics). You shall get a track ID first.
+
+```python
+GOOGLE_ANALYTICS_ID = 'UA-XXXXXXX-Y'
+```
+
 ## Create Virtual Environment and Install Dependent Packages
 ```bash
 $ virtualenv venv
