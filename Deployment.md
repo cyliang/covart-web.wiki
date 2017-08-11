@@ -86,6 +86,19 @@ Set this to understand this website with [Google Analytics](https://analytics.go
 GOOGLE_ANALYTICS_ID = 'UA-XXXXXXX-Y'
 ```
 
+### Google Login
+To enable Google login, create an Google project and get the OAuth2 credential as mentioned [here](http://python-social-auth.readthedocs.io/en/latest/backends/google.html#google-oauth2). The redirect url shall look like:
+```
+http://your.url.root/oauth/complete/google-oauth2/
+```
+
+The Google Plus API also has to be enabled. Then, fill the API key and secret:
+
+```python
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = 'OAUTH2 KEY'
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'OAUTH2 SECRET'
+```
+
 ## Create Virtual Environment and Install Dependent Packages
 ```bash
 $ virtualenv venv
