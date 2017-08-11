@@ -32,3 +32,25 @@ Go to admin page and add a scheduled task (django q/scheduled tasks) with the fo
     - Ex 2: 'covartcsieorg@googlegroups.com', 'hsuwc@csie.ntu.edu.tw'
 - Schedule Type: Weekly
 - Next Run: The time holding the meeting
+
+## For User Auth
+### Create Users for each Member and Connect
+This can be simply done with the admin page. However, to create users with no password, doing this from shell is more convenient.
+
+```bash
+$ source venv/bin/activate
+$ python manage.py shell
+```
+```python
+>>> from django.contrib.auth.models import User
+>>> User.objects.create(username='his-username')
+```
+
+After users created, go to the admin page for members and connect the user of each member.
+
+### Connect each User to the Social Account (Google)
+For each user to allow login with google account, create a **User social auth** record like this:
+- User: the user to connect
+- Provider: google-oauth2
+- Uid: the **email** of the google account the user connect to
+- Extra data: keep the default
