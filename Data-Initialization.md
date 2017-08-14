@@ -26,12 +26,19 @@ Go to admin page and add a scheduled task (django q/scheduled tasks) with the fo
 Go to admin page and add a scheduled task (django q/scheduled tasks) with the following configuration:
 - Func: `meeting.tasks.send_meeting_notification`
 - Args:
-  - The first argument is the base URL of the site. Ex: 'https://covart.csie.ntu.edu.tw' (including the quote)
+  - The first argument is the base URL of the site. Ex: `'https://covart.csie.ntu.edu.tw'` (including the quote)
   - The second and following arguments are recipients of the notification.
     - Ex 1: 'covartcsieorg@googlegroups.com'
     - Ex 2: 'covartcsieorg@googlegroups.com', 'hsuwc@csie.ntu.edu.tw'
 - Schedule Type: Weekly
 - Next Run: The time holding the meeting
+
+### Configure the Rollcall Email Notification
+To send an email to notify presenters to perform the rollcall, go to admin page and add a scheduled task (django q/scdheduled tasks) with the following configuration:
+- Func: `meeting.tasks.send_rollcall_notification`
+- Args: The base URL of the site. Ex: `'https://covart.csie.ntu.edu.tw'` (including the quote)
+- Schedule Type: Weekly
+- Next Run: The time slightly before the meeting starts
 
 ## For User Auth
 ### Create Users for each Member and Connect
