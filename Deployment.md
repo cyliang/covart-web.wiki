@@ -99,6 +99,14 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = 'OAUTH2 KEY'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'OAUTH2 SECRET'
 ```
 
+### Email Notification Target
+Some email notification require target to be explicitly defined in the settings:
+
+```python
+NOTIFICATION_EMAIL_TO = 'xxxxxx@xxx.com'
+BASE_URL = 'https://example.com'
+```
+
 ## Create Virtual Environment and Install Dependent Packages
 ```bash
 $ virtualenv venv
