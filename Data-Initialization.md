@@ -24,13 +24,13 @@ Go to admin page and add a scheduled task (django q/scheduled tasks) with the fo
 
 ### Configure the Automatic Email Notification
 Go to admin page and add a scheduled task (django q/scheduled tasks) with the following configuration:
-- Func: `meeting.tasks.send_meeting_notification`
+- Func: `meeting.tasks.meeting_notification`
 - Schedule Type: Weekly
 - Next Run: The time holding the meeting
 
 ### Configure the Rollcall Email Notification
 To send an email to notify presenters to perform the rollcall, go to admin page and add a scheduled task (django q/scdheduled tasks) with the following configuration:
-- Func: `meeting.tasks.send_rollcall_notification`
+- Func: `meeting.tasks.rollcall_notification`
 - Schedule Type: Weekly
 - Next Run: The time slightly before the meeting starts
 
