@@ -167,6 +167,9 @@ Alias /favicon.ico /path/to/covart-web/static/favicon.ico
 </Directory>
 ```
 
+#### Make sure the web server (Apache) have correct encoding
+To correctly handle file uploading for unicode file name, the web server shall have a utf-8 encoding configuration. This can be configured through the environment variable `LANG` of the web server. For Apache, `/etc/apache2/envvars` is the configuration file. Please refer to [this document](https://docs.djangoproject.com/en/1.11/howto/deployment/wsgi/modwsgi/) for more information.
+
 ## Start Django-Q Cluster
 The command to start Django-Q cluster is `python manage.py qcluster`. The following is an example to use **supervisord** to start the cluster as a daemon process on Ubuntu. For usage of other process managers, please refer to [here](https://django-q.readthedocs.io/en/latest/cluster.html).
 
