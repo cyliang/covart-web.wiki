@@ -87,7 +87,7 @@ GOOGLE_ANALYTICS_ID = 'UA-XXXXXXX-Y'
 ```
 
 ### Google Login
-To enable Google login, create an Google project and get the OAuth2 credential as mentioned [here](http://python-social-auth.readthedocs.io/en/latest/backends/google.html#google-oauth2). The redirect url shall look like:
+To enable Google login, create a Google project and get the OAuth2 credential as mentioned [here](http://python-social-auth.readthedocs.io/en/latest/backends/google.html#google-oauth2). The redirect url shall look like:
 ```
 http://your.url.root/oauth/complete/google-oauth2/
 ```
@@ -108,6 +108,18 @@ Required APIs are:
     2. Gmail API
 2. Create a service account from [here](https://console.developers.google.com/iam-admin/serviceaccounts),
 and download the credential to `covart/service_secret.json`.
+
+### Slack Login
+To enable Slack login, create a Slack app, get its client id/secret, and set the redirect URL to:
+```
+http://your.url.root/oauth/complete/slack/
+```
+
+Then, fill the API key and secret to `covart/local_settings.py`:
+```python
+SOCIAL_AUTH_SLACK_KEY = 'client id'
+SOCIAL_AUTH_SLACK_SECRET = 'client secret'
+```
 
 ### Email Notification Target
 Some email notification require target to be explicitly defined in the settings:
