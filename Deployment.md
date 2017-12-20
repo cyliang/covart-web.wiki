@@ -99,7 +99,7 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = 'OAUTH2 KEY'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'OAUTH2 SECRET'
 ```
 
-### Google Service
+### Google Services
 To connect this site with Google services, such as calendar:
 
 1. Get your Google app required permissions from [here](https://console.developers.google.com/apis).
@@ -119,6 +119,14 @@ Then, fill the API key and secret to `covart/local_settings.py`:
 ```python
 SOCIAL_AUTH_SLACK_KEY = 'client id'
 SOCIAL_AUTH_SLACK_SECRET = 'client secret'
+```
+
+### Slack Services
+Get your Slack app's access token [here](https://api.slack.com/apps/A8H83NDFD/install-on-team?),
+and fill it along with the channel ID you'd like to notify to `covart/local_settings.py`:
+```python
+SLACK_TOKEN = 'your token'
+SLACK_CHANNEL = 'G12345667'
 ```
 
 ### Email Notification Target
