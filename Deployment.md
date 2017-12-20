@@ -99,6 +99,16 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = 'OAUTH2 KEY'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'OAUTH2 SECRET'
 ```
 
+### Google Service
+To connect this site with Google services, such as calendar:
+
+1. Get your Google app required permissions from [here](https://console.developers.google.com/apis).
+Required APIs are:
+    1. Calendar API
+    2. Gmail API
+2. Create a service account from [here](https://console.developers.google.com/iam-admin/serviceaccounts),
+and download the credential to `covart/service_secret.json`.
+
 ### Email Notification Target
 Some email notification require target to be explicitly defined in the settings:
 
