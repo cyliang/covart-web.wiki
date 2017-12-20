@@ -49,9 +49,9 @@ $ python manage.py shell
 
 After users created, go to the admin page for members and connect the user of each member.
 
-### Connect each User to the Social Account (Google)
-For each user to allow login with google account, create a **User social auth** record like this:
+### Connect each User to the Social Account (Google and Slack)
+For each user to allow login with Google or Slack account, create an **User social auth** record like this:
 - User: the user to connect
-- Provider: google-oauth2
-- Uid: the **email** of the google account the user connect to
+- Provider: `google-oauth2` or `slack`
+- Uid: the **email** of the Google account, or the **user ID** of the Slack account the user connect to
 - Extra data: keep the default
