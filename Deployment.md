@@ -171,11 +171,12 @@ $ chmod a+rw media
 ```
 
 ## Configure Web Server
-We use Apache2 for example here. The following shows how to configure the WSGI module in the Apache configuration file.
+We use *Apache2* for example here. The following shows how to configure the **WSGI module** with **daemon process** in the Apache configuration file.
 ```apache
+WSGIDaemonProcess covart.csie python-home=/path/to/covart-web/venv python-path=/path/to/covart-web processes=5 threads=4 display-name=%{GROUP}
+WSGIProcessGroup covart.csie
 WSGIScriptAlias / /path/to/covart-web/covart/wsgi.py
-WSGIPythonHome /path/to/covart-web/venv
-WSGIPythonPath /path/to/covart-web
+WSGIImportScript /path/to/covart-web/covart/wsgi.py process-group=covart.csie application-group=%{GLOBAL}
 
 <Directory /path/to/covart-web/covart>
 <Files wsgi.py>
@@ -196,6 +197,14 @@ Alias /favicon.ico /path/to/covart-web/static/favicon.ico
     Require all granted
 </Directory>
 ```
+
+The `covart.csie` is the name of the process group defined with **WSGIProcessGroup**.
+**WSGIDaemonProcess** defines how daemon processes shall be instantiated to run the WSGI application, where, in this example, there are 5 four-thread daemon processes.
+**WSGIScriptAlias** specifies a WSGI application (`wsgi.py` in this example) to handle an URL (`/` in this example).
+**WSGIImportScript** preloads the WSGI application so it can have better performance to handle incoming requests.
+Check [WSGI module's documentation](http://modwsgi.readthedocs.io) for more detail.
+
+Static files are served by the web server itself, so they can have shorter response time. Check [Apache's documentation](https://httpd.apache.org/docs/) and [Django's documentation](https://docs.djangoproject.com/en/2.0/howto/deployment/wsgi/modwsgi/) for more information.
 
 #### Make sure the web server (Apache) have correct encoding
 To correctly handle file uploading for unicode file name, the web server shall have a utf-8 encoding configuration. This can be configured through the environment variable `LANG` of the web server. For Apache, `/etc/apache2/envvars` is the configuration file. Please refer to [this document](https://docs.djangoproject.com/en/1.11/howto/deployment/wsgi/modwsgi/) for more information.
